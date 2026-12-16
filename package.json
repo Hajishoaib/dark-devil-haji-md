@@ -1,0 +1,12 @@
+{
+  "name": "dark-devil-haji-md",
+  "version": "1.0.0",
+  "description": "DARK DEVIL HAJI_MD WhatsApp Bot",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
