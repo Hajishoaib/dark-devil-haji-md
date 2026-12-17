@@ -1,131 +1,19 @@
 
-const express = require("express");
-const cors = require("cors");
-const pino = require("pino");
-const path = require("path");
-const fs = require("fs");
-
-const {
-  default: makeWASocket,
-  useMultiFileAuthState
-} = require("@whiskeysockets/baileys");
-
-const app = express();
-app.use(cors());
-app.use(express.json());
-
-const PORT = process.env.PORT || 3000;
-const SESSION_DIR = "/app/sessions";
-const sessions = new Map();
-const requests = new Map();
-
-fs.mkdirSync(SESSION_DIR, { recursive: true });
-
-app.get("/status", (req, res) => {
-  res.json({
-    status: "ONLINE",
-    bot: "DARK DEVIL HAJI_MD",
-    pairing: "READY"
-  });
-});
-
-app.post("/api/pair", async (req, res) => {
-  try {
-    let phone = String(req.body.phone || "").replace(/\D/g, "");
-
-    // Pakistan local number ko international format mein badlo
-    if (phone.startsWith("03") && phone.length === 11) {
-      phone = "92" + phone.slice(1);
-    }
-
-    if (phone.length < 10 || phone.length > 15) {
-      return res.status(400).json({
-        error: "Valid country code ke sath number likho."
-      });
-    }
-
-    const ip = req.ip;
-    const now = Date.now();
-    const last = requests.get(ip) || 0;
-
-    if (now - last < 60000) {
-      return res.status(429).json({
-        error: "1 minute baad dobara try karo."
-      });
-    }
-
-    requests.set(ip, now);
-
-    if (sessions.has(phone)) {
-      return res.status(409).json({
-        error: "Is number ki pairing request pehle se active hai."
-      });
-    }
-
-    if (sessions.size >= 10) {
-      return res.status(503).json({
-        error: "Server busy hai. Baad mein try karo."
-      });
-    }
-
-    const authPath = path.join(SESSION_DIR, phone);
-    const { state, saveCreds } =
-      await useMultiFileAuthState(authPath);
-
-    if (state.creds.registered) {
-      return res.status(409).json({
-        error: "Ye number pehle se connected hai."
-      });
-    }
-
-    const sock = makeWASocket({
-      auth: state,
-      printQRInTerminal: false,
-      logger: pino({ level: "silent" })
-    });
-
-    sock.ev.on("creds.update", saveCreds);
-    sessions.set(phone, sock);
-
-    const code = await new Promise((resolve, reject) => {
-      let requested = false;
-
-      const timer = setTimeout(() => {
-        reject(new Error("Pairing code timeout. Dobara try karo."));
-      }, 25000);
-
-      sock.ev.on("connection.update", async ({ qr }) => {
-        if (qr && !requested && !sock.authState.creds.registered) {
-          requested = true;
-
-          try {
-            const pairingCode =
-              await sock.requestPairingCode(phone);
-            clearTimeout(timer);
-            resolve(pairingCode);
-          } catch (error) {
-            clearTimeout(timer);
-            reject(error);
-          }
-        }
-      });
-    });
-
-    res.json({
-      success: true,
-      number: phone,
-      code: code,
-      message: "WhatsApp mein code enter karo."
-    });
-
-  } catch (error) {
-    console.error("PAIR ERROR:", error.message);
-    res.status(500).json({
-      error: "Pairing nahi ho saki. Dobara try karo."
-    });
+{
+  "name": "dark-devil-haji-md",
+  "version": "2.0.0",
+  "description": "DARK DEVIL HAJI_MD WhatsApp Bot",
+  "main": "main.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node main.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "cors": "^2.8.5",
+    "pino": "^9.6.0",
+    "@whiskeysockets/baileys": "latest"
   }
-});
-
-app.listen(PORT, "0.0.0.0", () => {
-  console.log("DARK DEVIL HAJI_MD ONLINE ON PORT " + PORT);
-});
+}
