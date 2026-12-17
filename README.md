@@ -1,4 +1,6 @@
-
+"engines": {
+  "node": ">=20"
+},
 const {
   default: makeWASocket,
   useMultiFileAuthState,
