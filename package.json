@@ -10,9 +10,10 @@
     "start": "node main.js"
   },
   "dependencies": {
-    "express": "^4.21.2",
+    "@vercel/speed-insights": "^2.1.1",
+    "@whiskeysockets/baileys": "latest",
     "cors": "^2.8.5",
-    "pino": "^9.6.0",
-    "@whiskeysockets/baileys": "latest"
+    "express": "^4.21.2",
+    "pino": "^9.6.0"
   }
 }
