@@ -4,6 +4,355 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="DARK DEVIL HAJI SHOAB MD - Premium WhatsApp Bot">
+<title>DARK DEVIL | HAJI SHOAB MD</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#070707;color:#fff;
+ font-family:Arial,Helvetica,sans-serif;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-2;
+ background:
+ radial-gradient(circle at 50% 0%,#550000 0%,transparent 35%),
+ radial-gradient(circle at 0% 80%,#260000 0%,transparent 35%),
+ #070707;
+}
+body:after{
+ content:"";position:fixed;inset:0;z-index:-1;
+ pointer-events:none;opacity:.12;
+ background-image:linear-gradient(#ff2020 1px,transparent 1px),
+ linear-gradient(90deg,#ff2020 1px,transparent 1px);
+ background-size:45px 45px;
+}
+a{color:inherit}
+nav{
+ position:sticky;top:0;z-index:20;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:12px;
+ padding:17px 6%;
+ background:rgba(5,5,5,.94);
+ border-bottom:1px solid #651010;
+ backdrop-filter:blur(12px);
+}
+.logo{font-weight:900;color:#ff2929;letter-spacing:1px}
+nav .links{display:flex;gap:17px;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:12px;color:#ddd}
+nav a:hover{color:#ff2929}
+.banner{
+ display:block;width:92%;max-width:1100px;
+ margin:22px auto;border:1px solid #a30000;
+ border-radius:15px;box-shadow:0 0 25px #780000;
+}
+.hero{
+ min-height:570px;padding:70px 18px;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;text-align:center;
+}
+.devillogo{
+ width:120px;height:120px;border-radius:50%;
+ display:grid;place-items:center;font-size:65px;
+ border:2px solid #ff2525;
+ box-shadow:0 0 30px #a00000,inset 0 0 20px #650000;
+ animation:pulse 2s infinite;
+}
+@keyframes pulse{
+ 50%{box-shadow:0 0 50px red,inset 0 0 25px #650000}
+}
+.tag{
+ margin-top:22px;padding:10px 18px;
+ border:1px solid #7d1515;border-radius:30px;
+ color:#ff5555;font-size:12px;letter-spacing:2px;
+}
+h1{
+ margin:23px 0 12px;
+ font-size:clamp(34px,8vw,65px);
+ line-height:1.1;color:#ff2929;
+ text-shadow:0 0 25px #9e0000;
+}
+.hero p{color:#aaa;line-height:1.8}
+.btn{
+ display:inline-block;padding:13px 22px;
+ margin:8px 4px;border-radius:8px;
+ background:#c90000;color:#fff;
+ text-decoration:none;font-weight:bold;
+ border:1px solid #ff4242;cursor:pointer;
+ transition:.25s;
+}
+.btn:hover{background:#ff2020;transform:translateY(-3px)}
+section{padding:65px 6%;text-align:center}
+.heading{font-size:30px;color:#ff3030;margin-bottom:12px}
+.sub{color:#999;margin-bottom:28px;line-height:1.7}
+.card{
+ width:100%;max-width:650px;margin:18px auto;
+ padding:28px 22px;
+ border-radius:15px;
+ border:1px solid #541010;
+ background:linear-gradient(145deg,#191111,#0a0a0a);
+ box-shadow:0 10px 35px #000;
+}
+input{
+ width:100%;padding:15px;margin:15px 0;
+ border:1px solid #702020;border-radius:8px;
+ background:#050505;color:white;font-size:16px;
+ outline:none;
+}
+input:focus{border-color:#ff2525;box-shadow:0 0 12px #700000}
+.status{font-size:13px;color:#ff6464;margin-top:12px;line-height:1.7}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:15px;max-width:950px;margin:auto;
+}
+.feature{
+ padding:23px 12px;border-radius:13px;
+ background:#141010;border:1px solid #451010;
+ transition:.3s;
+}
+.feature:hover{transform:translateY(-5px);border-color:#ff2525;box-shadow:0 0 18px #510000}
+.feature span{font-size:32px}
+.feature h3{font-size:15px;color:#ff4545;margin-top:12px}
+.feature p{font-size:12px;color:#999;margin-top:8px;line-height:1.6}
+.terminal{
+ max-width:700px;margin:25px auto;
+ text-align:left;background:#030303;
+ border:1px solid #7b1717;border-radius:12px;
+ overflow:hidden;box-shadow:0 0 25px #360000;
+}
+.terminal-head{
+ padding:13px;background:#171010;
+ color:#ff5555;font-size:13px;
+ border-bottom:1px solid #4c1010;
+}
+.terminal-body{
+ padding:20px;color:#ff5555;
+ font-family:monospace;font-size:13px;line-height:2;
+ min-height:145px;
+}
+.green{color:#66ff8b}
+.commands{
+ max-width:700px;margin:20px auto;
+ display:grid;gap:10px;
+}
+.command{
+ padding:14px;text-align:left;
+ border:1px solid #411010;border-radius:8px;
+ background:#111;color:#ddd;font-family:monospace;
+}
+.command b{color:#ff4444}
+.owner{
+ max-width:650px;margin:auto;padding:30px 20px;
+ border:1px solid #651010;border-radius:15px;
+ background:linear-gradient(145deg,#1a0b0b,#080808);
+}
+.owner-icon{
+ width:100px;height:100px;margin:0 auto 18px;
+ display:grid;place-items:center;
+ border:2px solid red;border-radius:50%;
+ font-size:48px;box-shadow:0 0 25px #9b0000;
+}
+.owner h3{color:#ff4545;margin:10px}
+.owner p{color:#aaa;line-height:1.8;font-size:14px}
+footer{
+ padding:30px 15px;text-align:center;
+ border-top:1px solid #441010;
+ color:#888;font-size:13px;line-height:2;
+}
+footer strong{color:#ff3030}
+.hidden{display:none!important}
+@media(max-width:550px){
+ nav{padding:14px 4%;align-items:flex-start}
+ nav .links{gap:10px;justify-content:flex-end}
+ nav a{font-size:10px}
+ .hero{min-height:500px}
+ section{padding:50px 5%}
+ .heading{font-size:25px}
+}
+</style>
+</head>
+
+<body>
+
+<img class="banner" src="devil-banner.png"
+ alt="DARK DEVIL HAJI SHOAB MD Banner"
+ onerror="this.style.display='none'">
+
+<nav>
+ <div class="logo">😈 DARK DEVIL</div>
+ <div class="links">
+  <a href="#home">HOME</a>
+  <a href="#pair">PAIR</a>
+  <a href="#features">FEATURES</a>
+  <a href="#commands">COMMANDS</a>
+  <a href="#owner">OWNER</a>
+ </div>
+</nav>
+
+<header class="hero" id="home">
+ <div class="devillogo">😈</div>
+ <div class="tag">⚡ PREMIUM WHATSAPP BOT ⚡</div>
+ <h1>DARK DEVIL<br>HAJI SHOAB MD</h1>
+ <p>Powerful • Smart • Modern<br>Your WhatsApp Assistant</p>
+ <div style="margin-top:20px">
+  <a class="btn" href="#pair">GET STARTED</a>
+  <a class="btn" href="#features">EXPLORE BOT</a>
+ </div>
+</header>
+
+<section id="pair">
+ <h2 class="heading">WHATSAPP PAIRING</h2>
+ <p class="sub">Connect your WhatsApp account</p>
+ <div class="card">
+  <h3>😈 GET YOUR PAIRING CODE</h3>
+  <p style="color:#aaa;margin-top:12px">
+   Enter your WhatsApp number with country code.
+  </p>
+  <form id="pairForm">
+   <input id="number" type="tel"
+    placeholder="Example: 923001234567"
+    pattern="[0-9]{10,15}" required>
+   <button class="btn" type="submit">GET PAIRING CODE</button>
+  </form>
+  <p class="status" id="status">
+   ● Pairing backend not connected yet
+  </p>
+ </div>
+</section>
+
+<section id="features">
+ <h2 class="heading">BOT FEATURES</h2>
+ <p class="sub">Smart tools for your WhatsApp experience</p>
+ <div class="grid">
+  <div class="feature"><span>🤖</span><h3>AI CHAT</h3><p>Smart assistant replies</p></div>
+  <div class="feature"><span>👋</span><h3>WELCOME</h3><p>Group welcome messages</p></div>
+  <div class="feature"><span>🛡️</span><h3>ANTI LINK</h3><p>Group link protection</p></div>
+  <div class="feature"><span>⚙️</span><h3>OWNER</h3><p>Owner-only controls</p></div>
+  <div class="feature"><span>🎨</span><h3>FONTS</h3><p>Stylish text tools</p></div>
+  <div class="feature"><span>🎭</span><h3>STICKERS</h3><p>Sticker utilities</p></div>
+  <div class="feature"><span>🎮</span><h3>GAMES</h3><p>Fun group games</p></div>
+  <div class="feature"><span>📥</span><h3>MEDIA</h3><p>Media utilities</p></div>
+  <div class="feature"><span>🔒</span><h3>PRIVACY</h3><p>Safer group settings</p></div>
+  <div class="feature"><span>🧹</span><h3>MODERATION</h3><p>Group management tools</p></div>
+ </div>
+</section>
+
+<section>
+ <h2 class="heading">SYSTEM TERMINAL</h2>
+ <p class="sub">DARK DEVIL system interface</p>
+ <div class="terminal">
+  <div class="terminal-head">● ● ● &nbsp; DARK DEVIL TERMINAL</div>
+  <div class="terminal-body">
+   <div><span class="green">root@darkdevil</span>:~# system status</div>
+   <div class="green">[ONLINE]</div>
+   <div>Website interface loaded successfully.</div>
+   <div>Bot backend: <span style="color:#ff7777">NOT CONNECTED</span></div>
+   <div><span class="green">root@darkdevil</span>:~# <span id="cursor">_</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="commands">
+ <h2 class="heading">COMMAND CENTER</h2>
+ <p class="sub">Search the available example commands</p>
+ <input id="commandSearch" type="search"
+  placeholder="Search commands...">
+ <div class="commands" id="commandList">
+  <div class="command"><b>.menu</b> — Show bot menu</div>
+  <div class="command"><b>.ping</b> — Check response status</div>
+  <div class="command"><b>.alive</b> — Check bot status</div>
+  <div class="command"><b>.sticker</b> — Create a sticker</div>
+  <div class="command"><b>.help</b> — Show help information</div>
+  <div class="command"><b>.groupinfo</b> — View group information</div>
+  <div class="command"><b>.antilink</b> — Manage link protection</div>
+ </div>
+ <p style="color:#888;font-size:12px">
+  These are example commands. They work only after bot backend integration.
+ </p>
+</section>
+
+<section id="owner">
+ <h2 class="heading">OWNER / DEVELOPER</h2>
+ <p class="sub">The person behind the project</p>
+ <div class="owner">
+  <div class="owner-icon">😈</div>
+  <h3>HAJI SHOAB MD</h3>
+  <p>FOUNDER & DEVELOPER</p>
+  <p style="margin-top:12px">
+   DARK DEVIL HAJI SHOAB MD<br>
+   Building smart WhatsApp automation.
+  </p>
+  <div style="margin-top:15px">
+   <span class="tag">⚡ OFFICIAL PROJECT ⚡</span>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="card">
+  <h2 class="heading">DARK DEVIL HAJI SHOAB MD</h2>
+  <p style="color:#aaa;line-height:1.8">
+   Next Generation WhatsApp Bot.<br>
+   Built with passion and technology.
+  </p>
+  <a class="btn" href="#home">BACK TO TOP</a>
+ </div>
+</section>
+
+<footer>
+ <strong>😈 DARK DEVIL HAJI SHOAB MD</strong><br>
+ © 2026 All Rights Reserved.<br>
+ Made with ❤️
+</footer>
+
+<script>
+const pairForm = document.getElementById("pairForm");
+const statusText = document.getElementById("status");
+
+pairForm.addEventListener("submit", function(e){
+ e.preventDefault();
+ const number = document.getElementById("number").value.trim();
+
+ if(!/^[0-9]{10,15}$/.test(number)){
+  statusText.textContent = "Please enter a valid number with country code.";
+  return;
+ }
+
+ statusText.textContent =
+ "Demo only: Pairing backend is not connected yet.";
+});
+
+const search = document.getElementById("commandSearch");
+const commands = document.querySelectorAll("#commandList .command");
+
+search.addEventListener("input", function(){
+ const query = search.value.toLowerCase();
+ commands.forEach(function(command){
+  command.classList.toggle(
+   "hidden",
+   !command.textContent.toLowerCase().includes(query)
+  );
+ });
+});
+
+setInterval(function(){
+ const cursor = document.getElementById("cursor");
+ cursor.style.visibility =
+ cursor.style.visibility === "hidden" ? "visible" : "hidden";
+},500);
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DARK DEVIL HAJI_MD</title>
 <meta name="theme-color" content="#080000">
 
